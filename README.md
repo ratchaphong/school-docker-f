@@ -1,36 +1,214 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ระบบรายงานผลการเรียน - Student Performance Report System
 
-## Getting Started
+ระบบรายงานผลการเรียนของนักเรียนที่พัฒนาด้วย Next.js 14, TypeScript, และ Tailwind CSS
 
-First, run the development server:
+## 🚀 การติดตั้ง
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# ติดตั้ง dependencies
+npm install
+# หรือ
+yarn install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🔧 การรันโปรเจค
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Development Environment
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+# รัน development server
+npm run dev
+# หรือ
+yarn dev
 
-## Learn More
+# จะรันที่ http://localhost:3000
+```
 
-To learn more about Next.js, take a look at the following resources:
+### Production Environment
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+# Build โปรเจค
+npm run build
+# หรือ
+yarn build
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+# รัน production server
+npm run start
+# หรือ
+yarn start
 
-## Deploy on Vercel
+# จะรันที่ http://localhost:3002
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 🌍 Environment Configuration
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+โปรเจคนี้รองรับหลาย environment โดยใช้ไฟล์ `.env` ต่างๆ
+
+### 📁 โครงสร้างไฟล์ Environment
+
+```
+project/
+├── .env.local          # Local development (Port 3000)
+├── .env.sit           # SIT environment (Port 3001)
+├── .env.uat           # UAT environment (Port 3002)
+├── .env.prod          # Production environment (Port 3003)
+├── .env.development   # Development environment (ใช้ .env.local)
+└── .env.production    # Production environment (ใช้ .env.sit/.env.uat/.env.prod)
+```
+
+### 🔄 การปรับ Environment
+
+#### 1. Development Environment
+
+```bash
+# คัดลอก .env.local เป็น .env.development
+cp .env.local .env.development
+
+# รัน development
+yarn dev
+# จะรันที่ http://localhost:3000
+```
+
+#### 2. SIT Environment
+
+```bash
+# คัดลอก .env.sit เป็น .env.production
+cp .env.sit .env.production
+
+# Build และรัน
+yarn build
+yarn start
+# จะรันที่ http://localhost:3001
+```
+
+#### 3. UAT Environment
+
+```bash
+# คัดลอก .env.uat เป็น .env.production
+cp .env.uat .env.production
+
+# Build และรัน
+yarn build
+yarn start
+# จะรันที่ http://localhost:3002
+```
+
+#### 4. Production Environment
+
+```bash
+# คัดลอก .env.prod เป็น .env.production
+cp .env.prod .env.production
+
+# Build และรัน
+yarn build
+yarn start
+# จะรันที่ http://localhost:3003
+```
+
+### 📋 Environment Variables
+
+| Variable               | Description      | Example                             |
+| ---------------------- | ---------------- | ----------------------------------- |
+| `NEXT_PUBLIC_ENV`      | Environment name | `local`, `sit`, `uat`, `production` |
+| `NEXT_PUBLIC_API_URL`  | API endpoint     | `http://localhost:3000/api`         |
+| `NEXT_PUBLIC_APP_NAME` | Application name | `ระบบรายงานผลการเรียน`              |
+| `NEXT_PUBLIC_DEBUG`    | Debug mode       | `true`, `false`                     |
+| `PORT`                 | Server port      | `3000`, `3001`, `3002`, `3003`      |
+
+### 🌐 Environment URLs
+
+| Environment    | Port | URL                   | API URL                    |
+| -------------- | ---- | --------------------- | -------------------------- |
+| **Local**      | 3000 | http://localhost:3000 | http://localhost:3000/api  |
+| **SIT**        | 3001 | http://localhost:3001 | https://api-sit.school.com |
+| **UAT**        | 3002 | http://localhost:3002 | https://api-uat.school.com |
+| **Production** | 3003 | http://localhost:3003 | https://api.school.com     |
+
+## 🛠️ Scripts
+
+```bash
+# Development
+yarn dev          # รัน development server
+
+# Build
+yarn build        # Build โปรเจคสำหรับ production
+
+# Production
+yarn start        # รัน production server
+
+# Code Quality
+yarn lint         # ตรวจสอบ code quality
+yarn lint:fix     # แก้ไข code quality อัตโนมัติ
+yarn type-check   # ตรวจสอบ TypeScript types
+
+# Utilities
+yarn clean        # ลบ build files
+```
+
+## 🏗️ โครงสร้างโปรเจค
+
+```
+src/
+├── app/                 # Next.js App Router
+│   ├── globals.css     # Global styles
+│   ├── layout.tsx      # Root layout
+│   └── page.tsx        # Home page
+├── components/         # React components
+│   ├── Header.tsx      # Header component
+│   ├── SearchFilters.tsx # Search filters
+│   ├── StudentCard.tsx # Student card
+│   └── StudentDetail.tsx # Student detail
+└── hooks/              # Custom hooks
+    └── useStudentReports.ts # Student reports hook
+```
+
+## 🎨 เทคโนโลยีที่ใช้
+
+- **Next.js 15.5.0** - React framework
+- **TypeScript** - Type safety
+- **Tailwind CSS v4** - Styling
+- **React 19.1.0** - UI library
+- **ESLint** - Code quality
+
+## 📝 การพัฒนา
+
+### การเพิ่ม Environment ใหม่
+
+1. สร้างไฟล์ `.env.{environment}` ในโฟลเดอร์ root
+2. กำหนด environment variables ที่ต้องการ
+3. ใช้ `cp .env.{environment} .env.production` เพื่อ switch environment
+
+### การปรับ Environment Variables
+
+แก้ไขไฟล์ `.env` ที่ต้องการ:
+
+```bash
+# ตัวอย่าง .env.local
+NEXT_PUBLIC_ENV=local
+NEXT_PUBLIC_API_URL=http://localhost:3000/api
+NEXT_PUBLIC_APP_NAME=ระบบรายงานผลการเรียน (Local)
+NEXT_PUBLIC_DEBUG=true
+PORT=3000
+```
+
+## 🚀 การ Deploy
+
+### Build สำหรับ Environment ต่างๆ
+
+```bash
+# SIT
+cp .env.sit .env.production
+yarn build
+
+# UAT
+cp .env.uat .env.production
+yarn build
+
+# Production
+cp .env.prod .env.production
+yarn build
+```
+
+## 📄 License
+
+MIT License

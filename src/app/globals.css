@@ -3,24 +3,444 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-thai: "IBM Plex Sans Thai", "Noto Sans Thai", sans-serif;
+  --font-thai-heading: "IBM Plex Sans Thai", "Noto Sans Thai", sans-serif;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-thai);
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+/* Typography Classes */
+.font-thai {
+  font-family: "IBM Plex Sans Thai", "Noto Sans Thai", sans-serif;
+}
+
+.font-thai-heading {
+  font-family: "IBM Plex Sans Thai", "Noto Sans Thai", sans-serif;
+}
+
+/* Global Component Styles */
+
+/* Input Styles */
+.input-base {
+  @apply w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors;
+}
+
+.input-search {
+  @apply w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent;
+}
+
+/* Button Styles */
+.btn-base {
+  @apply px-4 py-2 text-sm font-medium rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2;
+}
+
+.btn-primary {
+  @apply bg-blue-600 text-white hover:bg-blue-700 focus:ring-blue-500;
+}
+
+.btn-secondary {
+  @apply bg-gray-100 text-gray-700 border border-gray-300 hover:bg-gray-200 focus:ring-gray-500;
+}
+
+.btn-clear {
+  @apply px-4 py-2 text-sm font-medium text-gray-600 bg-gray-100 border border-gray-300 rounded-md hover:bg-gray-200 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:border-transparent transition-colors;
+}
+
+/* Card Styles */
+.card-base {
+  @apply bg-white rounded-lg shadow-md p-6;
+}
+
+.card-hover {
+  @apply bg-white rounded-lg shadow-md p-6 cursor-pointer transition-all duration-200 hover:shadow-lg border-2 border-transparent hover:border-gray-200;
+}
+
+.card-selected {
+  @apply bg-white rounded-lg shadow-md p-6 cursor-pointer transition-all duration-200 hover:shadow-lg border-2 border-blue-500 bg-blue-50;
+}
+
+/* Modal Styles */
+.modal-overlay {
+  @apply fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50;
+}
+
+.modal-container {
+  @apply bg-white rounded-lg shadow-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto;
+}
+
+.modal-header {
+  @apply bg-gradient-to-r from-blue-600 to-blue-800 text-white p-6 rounded-t-lg;
+}
+
+.modal-close-btn {
+  @apply text-white hover:text-blue-200 transition-colors;
+}
+
+/* Status Badge Styles */
+.badge-base {
+  @apply px-2 py-1 rounded-full text-xs font-medium;
+}
+
+.badge-excellent {
+  @apply bg-green-100 text-green-800;
+}
+
+.badge-good {
+  @apply bg-blue-100 text-blue-800;
+}
+
+.badge-average {
+  @apply bg-yellow-100 text-yellow-800;
+}
+
+.badge-needs-improvement {
+  @apply bg-red-100 text-red-800;
+}
+
+.badge-excellent-border {
+  @apply bg-green-100 text-green-800 border border-green-200;
+}
+
+.badge-good-border {
+  @apply bg-blue-100 text-blue-800 border border-blue-200;
+}
+
+.badge-average-border {
+  @apply bg-yellow-100 text-yellow-800 border border-yellow-200;
+}
+
+.badge-needs-improvement-border {
+  @apply bg-red-100 text-red-800 border border-red-200;
+}
+
+/* Rank Badge Styles */
+.rank-first {
+  @apply bg-yellow-400 text-yellow-900;
+}
+
+.rank-second {
+  @apply bg-gray-300 text-gray-700;
+}
+
+.rank-third {
+  @apply bg-orange-300 text-orange-900;
+}
+
+.rank-default {
+  @apply bg-gray-100 text-gray-600;
+}
+
+/* Progress Bar Styles */
+.progress-bar {
+  @apply w-full bg-gray-200 rounded-full h-2;
+}
+
+.progress-excellent {
+  @apply bg-green-500;
+}
+
+.progress-good {
+  @apply bg-blue-500;
+}
+
+.progress-average {
+  @apply bg-yellow-500;
+}
+
+.progress-needs-improvement {
+  @apply bg-red-500;
+}
+
+/* Layout Utilities */
+.flex-center {
+  @apply flex items-center justify-center;
+}
+
+.flex-between {
+  @apply flex items-center justify-between;
+}
+
+.grid-responsive {
+  @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6;
+}
+
+.grid-stats {
+  @apply grid grid-cols-1 md:grid-cols-4 gap-4;
+}
+
+.grid-info {
+  @apply grid grid-cols-1 md:grid-cols-2 gap-4;
+}
+
+/* Typography Utilities */
+.text-center {
+  @apply text-center;
+}
+
+.text-truncate {
+  @apply truncate;
+}
+
+/* Spacing Utilities */
+.space-x-3 {
+  @apply space-x-3;
+}
+
+.space-x-4 {
+  @apply space-x-4;
+}
+
+.space-y-2 {
+  @apply space-y-2;
+}
+
+.space-y-4 {
+  @apply space-y-4;
+}
+
+/* Background Colors */
+.bg-blue-50 {
+  @apply bg-blue-50;
+}
+
+.bg-green-50 {
+  @apply bg-green-50;
+}
+
+.bg-purple-50 {
+  @apply bg-purple-50;
+}
+
+.bg-orange-50 {
+  @apply bg-orange-50;
+}
+
+.bg-gray-50 {
+  @apply bg-gray-50;
+}
+
+/* Text Colors */
+.text-blue-600 {
+  @apply text-blue-600;
+}
+
+.text-blue-700 {
+  @apply text-blue-700;
+}
+
+.text-green-600 {
+  @apply text-green-600;
+}
+
+.text-green-700 {
+  @apply text-green-700;
+}
+
+.text-purple-600 {
+  @apply text-purple-600;
+}
+
+.text-purple-700 {
+  @apply text-purple-700;
+}
+
+.text-orange-600 {
+  @apply text-orange-600;
+}
+
+.text-orange-700 {
+  @apply text-orange-700;
+}
+
+.text-gray-500 {
+  @apply text-gray-500;
+}
+
+.text-gray-600 {
+  @apply text-gray-600;
+}
+
+.text-gray-700 {
+  @apply text-gray-700;
+}
+
+.text-gray-800 {
+  @apply text-gray-800;
+}
+
+.text-gray-900 {
+  @apply text-gray-900;
+}
+
+.text-white {
+  @apply text-white;
+}
+
+.text-blue-100 {
+  @apply text-blue-100;
+}
+
+/* Typography Sizes */
+.text-xs {
+  @apply text-xs;
+}
+
+.text-sm {
+  @apply text-sm;
+}
+
+.text-base {
+  @apply text-base;
+}
+
+.text-lg {
+  @apply text-lg;
+}
+
+.text-xl {
+  @apply text-xl;
+}
+
+.text-2xl {
+  @apply text-2xl;
+}
+
+.text-3xl {
+  @apply text-3xl;
+}
+
+/* Font Weights */
+.font-medium {
+  @apply font-medium;
+}
+
+.font-semibold {
+  @apply font-semibold;
+}
+
+.font-bold {
+  @apply font-bold;
+}
+
+/* Borders */
+.rounded {
+  @apply rounded;
+}
+
+.rounded-lg {
+  @apply rounded-lg;
+}
+
+.rounded-full {
+  @apply rounded-full;
+}
+
+.border {
+  @apply border;
+}
+
+.border-2 {
+  @apply border-2;
+}
+
+/* Shadows */
+.shadow-md {
+  @apply shadow-md;
+}
+
+.shadow-lg {
+  @apply shadow-lg;
+}
+
+.shadow-xl {
+  @apply shadow-xl;
+}
+
+/* Margins */
+.mb-2 {
+  @apply mb-2;
+}
+
+.mb-3 {
+  @apply mb-3;
+}
+
+.mb-4 {
+  @apply mb-4;
+}
+
+.mb-6 {
+  @apply mb-6;
+}
+
+.mb-8 {
+  @apply mb-8;
+}
+
+.mt-2 {
+  @apply mt-2;
+}
+
+.mt-4 {
+  @apply mt-4;
+}
+
+/* Padding */
+.p-4 {
+  @apply p-4;
+}
+
+.p-6 {
+  @apply p-6;
+}
+
+.px-2 {
+  @apply px-2;
+}
+
+.px-3 {
+  @apply px-3;
+}
+
+.px-4 {
+  @apply px-4;
+}
+
+.px-6 {
+  @apply px-6;
+}
+
+.py-1 {
+  @apply py-1;
+}
+
+.py-2 {
+  @apply py-2;
+}
+
+.py-4 {
+  @apply py-4;
+}
+
+.py-8 {
+  @apply py-8;
+}
+
+/* Gaps */
+.gap-2 {
+  @apply gap-2;
+}
+
+.gap-4 {
+  @apply gap-4;
+}
+
+.gap-6 {
+  @apply gap-6;
 }
