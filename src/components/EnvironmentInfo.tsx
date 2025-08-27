@@ -8,7 +8,7 @@ interface EnvInfo {
   NEXT_PUBLIC_API_URL: string;
   NEXT_PUBLIC_ENV: string;
   BUILD_TIME: string;
-  ENV_FILE: string;
+  // ENV_FILE: string;
 }
 
 export default function EnvironmentInfo() {
@@ -30,10 +30,10 @@ export default function EnvironmentInfo() {
           NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL || "unknown",
           NEXT_PUBLIC_ENV: process.env.NEXT_PUBLIC_ENV || "unknown",
           BUILD_TIME: new Date().toISOString(),
-          ENV_FILE:
-            process.env.NODE_ENV === "development"
-              ? ".env.development"
-              : ".env.production",
+          // ENV_FILE:
+          //   process.env.NODE_ENV === "development"
+          //     ? ".env.development"
+          //     : ".env.production",
         });
       }
     }
@@ -86,12 +86,12 @@ export default function EnvironmentInfo() {
               <span className="text-gray-600">ENV:</span>
               <span className="font-medium">{envInfo.NEXT_PUBLIC_ENV}</span>
             </div>
-            <div className="flex justify-between">
+            {/* <div className="flex justify-between">
               <span className="text-gray-600">Config File:</span>
               <span className="font-medium text-purple-600">
                 {envInfo.ENV_FILE}
               </span>
-            </div>
+            </div> */}
             <div className="flex justify-between">
               <span className="text-gray-600">Build Time:</span>
               <span className="font-medium text-gray-500 text-xs">

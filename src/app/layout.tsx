@@ -47,10 +47,10 @@ export default function RootLayout({
     NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL,
     NEXT_PUBLIC_ENV: process.env.NEXT_PUBLIC_ENV,
     BUILD_TIME: new Date().toISOString(),
-    ENV_FILE:
-      process.env.NODE_ENV === "development"
-        ? ".env.development"
-        : ".env.production",
+    // ENV_FILE:
+    //   process.env.NODE_ENV === "development"
+    //     ? ".env.development"
+    //     : ".env.production",
   };
 
   // Always log in development
