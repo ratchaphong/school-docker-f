@@ -1,0 +1,24 @@
+# syntax=docker/dockerfile:1
+FROM node:20-alpine
+
+# โฟลเดอร์ทำงานในคอนเทนเนอร์
+WORKDIR /app
+
+# ติดตั้งแพ็กเกจ โดยใช้ cache ที่ดี (ถ้า package.json/yarn.lock ไม่เปลี่ยน จะไม่รันซ้ำ)
+COPY package.json yarn.lock ./
+RUN yarn install --frozen-lockfile --network-timeout 600000
+
+# ใส่ซอร์สไว้ด้วย
+COPY . .
+
+# ใช้ environment variable สำหรับ port
+ENV PORT=3000
+
+# เปิด port
+EXPOSE $PORT
+
+# Build production version
+RUN echo "🔧 Building with .env.production..." && npx dotenv -e .env.production -- yarn next build
+
+# รัน production server
+CMD ["sh", "-c", "echo '🚀 Starting with .env.production...' && npx dotenv -e .env.production -- yarn next start"]

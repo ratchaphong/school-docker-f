@@ -1,0 +1,13 @@
+version: '3.8' # ใช้ version 3.8 ของ Docker Compose  
+services: # กำหนด services
+  web: # ชื่อ service หลักของ application
+    container_name: school-f-prod # ชื่อ container ที่จะแสดงใน Docker
+    env_file:
+      - .env.production # ใช้ .env.production สำหรับ production
+    build:
+      context: . # ใช้ Dockerfile จาก directory ปัจจุบัน
+      dockerfile: Dockerfile.prod # ระบุ Dockerfile.prod ที่จะใช้
+    environment:
+      - PORT=3003 # ตั้งค่า PORT จาก env file
+    ports:
+      - "3003:3003" # Host(Browser):${PORT} → Container:${PORT}
